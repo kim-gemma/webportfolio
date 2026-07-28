@@ -5,15 +5,15 @@ import OnlineVisitorsBadge from "./OnlineVisitorsBadge";
 import ChatWidgetButton from "../chat/components/ChatWidgetButton";
 
 // Online Visitors 배지 + Contact 버튼을 우측 하단에 하나의 Floating Action
-// Area로 쌓아 보여준다. Zone/Mailbox/AI 챗봇/Contact 모달, 모바일 메뉴, Docs 모달
+// Area로 쌓아 보여준다. Zone/Mailbox/AI 챗봇/Contact/Study Space 모달, 모바일 메뉴
 // 중 하나라도 열려 있으면 통째로 숨겨서 겹치지 않게 한다.
-export default function FloatingActionArea({ gameStarted }) {
+export default function FloatingActionArea({ gameStarted, studyRoute }) {
   const { activeZone, mailboxModalOpen, mobileMenuOpen } = useGame();
   const { npcChatOpen } = useNpcChat();
   const { chatOpen } = useChat();
 
   const anyModalOpen = Boolean(
-    activeZone || mailboxModalOpen || npcChatOpen || chatOpen || mobileMenuOpen
+    activeZone || mailboxModalOpen || npcChatOpen || chatOpen || mobileMenuOpen || studyRoute
   );
   if (anyModalOpen) return null;
 

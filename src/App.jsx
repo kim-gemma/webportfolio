@@ -1,4 +1,4 @@
-import { useRef, useEffect, useCallback } from "react";
+import { useRef, useState, useEffect, useCallback } from "react";
 import { GameProvider, useGame } from "./context/GameContext";
 import { usePhaserGame, useKeyboardInput } from "./hooks";
 
@@ -17,8 +17,10 @@ import ChatModal from "./chat/components/ChatModal";
 import { NpcChatProvider, useNpcChat } from "./npcChat/context/NpcChatContext";
 import NpcChatModal from "./npcChat/components/NpcChatModal";
 import AdminDashboard from "./components/admin/AdminDashboard";
+import StudySpace from "./components/study/StudySpace";
+import SpeakQuestPage from "./components/study/SpeakQuestPage";
 
-function GameContent() {
+function GameContent({ studyRoute, onNavigate }) {
   const gameContainerRef = useRef(null);
   const {
     activeZone,
@@ -65,12 +67,14 @@ function GameContent() {
         closeMailboxModal();
       } else if (activeZone) {
         closeZone();
+      } else if (studyRoute) {
+        onNavigate("/");
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeZone, closeZone, mailboxModalOpen, closeMailboxModal, npcChatOpen, closeNpcChat]);
+  }, [activeZone, closeZone, mailboxModalOpen, closeMailboxModal, npcChatOpen, closeNpcChat, studyRoute, onNavigate]);
 
   const handleJoystick = useCallback((x, y) => {
     if (currentScene) {
@@ -100,7 +104,11 @@ function GameContent() {
   return (
     <div className="app-shell">
       {gameStarted && (
-        <TopBar onHomeSelect={handleHomeSelect} onZoneSelect={handleZoneSelect} />
+        <TopBar
+          onHomeSelect={handleHomeSelect}
+          onZoneSelect={handleZoneSelect}
+          onStudySelect={() => onNavigate("/study")}
+        />
       )}
 
       <div className="game-stage" ref={gameContainerRef}>
@@ -116,7 +124,7 @@ function GameContent() {
 
       {/* Online Visitors 배지 + Contact 버튼을 우측 하단에 하나로 묶어 보여준다.
           Contact는 Loading/Intro 연출 중에는 숨기고 GardenScene 입장 후에만 노출한다. */}
-      <FloatingActionArea gameStarted={gameStarted} />
+      <FloatingActionArea gameStarted={gameStarted} studyRoute={studyRoute} />
 
       {activeZone && (
         <ZoneModal zoneKey={activeZone} onClose={closeZone} />
@@ -124,21 +132,48 @@ function GameContent() {
 
       {mailboxModalOpen && <MailboxModal onClose={closeMailboxModal} />}
 
+      {studyRoute === "study" && (
+        <StudySpace onClose={() => onNavigate("/")} onNavigate={onNavigate} />
+      )}
+
+      {studyRoute === "speakquest" && (
+        <SpeakQuestPage onClose={() => onNavigate("/")} onBack={() => onNavigate("/study")} />
+      )}
+
       <FooterHint isMobile={isMobile} />
     </div>
   );
 }
 
 export default function App() {
-  if (window.location.pathname === "/admin") {
+  const [pathname, setPathname] = useState(window.location.pathname);
+
+  // 브라우저 뒤로가기/앞으로가기 시 pathname 상태를 동기화한다
+  useEffect(() => {
+    const handlePopState = () => setPathname(window.location.pathname);
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  const navigate = useCallback((path) => {
+    window.history.pushState({}, "", path);
+    setPathname(path);
+  }, []);
+
+  if (pathname === "/admin") {
     return <AdminDashboard />;
   }
+
+  // Study Space는 게임 화면 위에 뜨는 오버레이라 게임 자체는 계속 마운트되어 있어야 한다
+  // (X를 누르면 창만 닫히고 게임 인트로가 다시 재생되면 안 된다).
+  const studyRoute =
+    pathname === "/study" ? "study" : pathname === "/study/speakquest" ? "speakquest" : null;
 
   return (
     <ChatProvider>
       <NpcChatProvider>
         <GameProvider>
-          <GameContent />
+          <GameContent studyRoute={studyRoute} onNavigate={navigate} />
         </GameProvider>
         <NpcChatModal />
       </NpcChatProvider>

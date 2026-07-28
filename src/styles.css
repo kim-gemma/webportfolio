@@ -1139,6 +1139,87 @@ a:hover {
   margin-bottom: 10px;
 }
 
+/* Study Space (StudySpace/SpeakQuestPage는 .modal-overlay/.modal-panel을 그대로 재사용한다) */
+.study-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+@media (max-width: 640px) {
+  .study-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.study-card {
+  background: var(--color-panel-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.study-card-disabled {
+  opacity: 0.55;
+}
+
+.study-card-icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.study-card-title {
+  font-family: var(--font-display);
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+
+.study-card-desc {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-text-dim);
+  margin: 0 0 14px;
+}
+
+.study-card-button {
+  font-family: var(--font-display);
+  font-size: 10px;
+  padding: 8px 12px;
+  border: 2px solid var(--color-accent);
+  border-radius: 8px;
+  background: var(--color-panel-raised);
+  color: var(--color-text);
+}
+.study-card-button:hover {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+.study-card-button:disabled {
+  border-color: var(--color-border);
+  color: var(--color-text-dim);
+  background: var(--color-panel-raised);
+  cursor: not-allowed;
+}
+
+.study-status-badge {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 9px;
+  background: var(--color-panel);
+  color: var(--color-text-dim);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 4px 6px;
+  margin-bottom: 10px;
+}
+
+.study-page-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
 .skill-pip {
   width: 14px;
   height: 6px;

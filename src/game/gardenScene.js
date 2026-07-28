@@ -94,13 +94,6 @@ const ROAD_BOTTOM = 204;
 const ROAD_LANE_TOP = ROAD_TOP + 16;
 const ROAD_LANE_BOTTOM = ROAD_BOTTOM - 16;
 const VEHICLE_SAFE_PADDING = 14;
-const GREETINGS = [
-  "안녕하세요!",
-  "좋은 하루예요 :)",
-  "여기 풍경이 마음에 들어요",
-  "탐험 잘 하고 계신가요?",
-  "구역들을 둘러보세요!",
-];
 
 // 우체통(이력서/포트폴리오 다운로드) 오브젝트 위치: 중앙 화면의 빈 잔디 공간
 const MAILBOX_TILE = { x: 16, y: 10 };
@@ -154,10 +147,6 @@ export function createGardenScene({
         left2: Phaser.Input.Keyboard.KeyCodes.LEFT,
         right2: Phaser.Input.Keyboard.KeyCodes.RIGHT,
       });
-      this.interactKey = this.input.keyboard.addKey(
-        Phaser.Input.Keyboard.KeyCodes.E
-      );
-
       // WASD/화살표 키는 Phaser가 전역(window)에서 캡처해 preventDefault를 호출하기 때문에,
       // Contact 폼처럼 모달 위에 떠 있는 input/textarea에 포커스가 있어도 "w","a","s","d"
       // 같은 글자가 입력되지 않고 캐릭터(와 캐릭터를 따라가는 카메라)만 움직이는 문제가
@@ -187,7 +176,6 @@ export function createGardenScene({
       this.vehicles = [];
       this.dogs = [];
       this.fountains = [];
-      this.activeBubble = null;
       this.obstacles = this.physics.add.staticGroup();
 
       for (let screenIndex = 0; screenIndex < 3; screenIndex++) {
@@ -195,7 +183,6 @@ export function createGardenScene({
       }
 
       this.createZoneLabels();
-      this.createCrowdCharacters();
       // this.createAnimatedFoodTruck(TILE * MAP_COLS + 260, 120);
       this.createVehicles();
       this.createBird();
@@ -1273,60 +1260,6 @@ export function createGardenScene({
       });
     }
 
-    createCrowdCharacters() {
-      // 움직이는 NPC 캐릭터들 (중앙 화면)
-      const screenW = TILE * MAP_COLS;
-      const offsetX = screenW; // 중앙 화면
-
-      this.npcCharacters = [];
-      this.createMovingCharacter(offsetX + 210, 310, "me", 60);
-      this.createMovingCharacter(offsetX + 260, 260, "redShirt", 50);
-      this.createMovingCharacter(offsetX + 300, 250, "catStudent", 55);
-      this.createMovingCharacter(offsetX + 345, 260, "rabbitWoman", 65);
-      this.createMovingCharacter(offsetX + 390, 265, "developer", 45);
-      this.createMovingCharacter(offsetX + 450, 240, "man", 70);
-      this.createMovingCharacter(offsetX + 520, 320, "cafeGuest", 50);
-      this.createMovingCharacter(offsetX + 590, 290, "redShirt", 55);
-      this.createMovingCharacter(offsetX + 650, 335, "lionWorker", 60);
-      this.createMovingCharacter(offsetX + 120, 370, "girlPink", 50);
-    }
-
-    createMovingCharacter(x, y, type, speed = 50) {
-      const container = this.add.container(x, y);
-
-      // 그림자 (걷기 애니메이션과 분리해 바닥에 고정)
-      const shadow = this.add.graphics();
-      shadow.fillStyle(0x000000, 0.25);
-      shadow.fillEllipse(0, 22, 30, 8);
-      container.add(shadow);
-
-      // 인물 그래픽은 별도 컨테이너에 넣어 걷기 바운스/방향 전환에 사용
-      const visual = this.add.container(0, 0);
-      const g = this.add.graphics();
-      this.drawStandingPerson(g, type);
-      visual.add(g);
-      container.add(visual);
-      container.visual = visual;
-      container.facing = 1;
-      container.walkTime = Phaser.Math.Between(0, 1000);
-
-      // Physics body 추가
-      this.physics.world.enable(container);
-      container.body.setSize(20, 50);
-      container.body.setOffset(-10, -20);
-      container.body.setCollideWorldBounds(true);
-      container.body.setBounce(0.3);
-
-      // 움직임 데이터
-      container.characterType = type;
-      container.targetX = x + Phaser.Math.Between(-100, 100);
-      container.targetY = y + Phaser.Math.Between(-50, 50);
-      container.speed = speed;
-      container.idle = 0;
-
-      this.npcCharacters.push(container);
-      return container;
-    }
 
     createAnimatedFoodTruck(x, y) {
       const container = this.add.container(x, y);
@@ -1816,64 +1749,16 @@ export function createGardenScene({
       });
     }
 
-    findNearestNpc(maxDist) {
-      let nearest = null;
-      let nearestDist = maxDist;
-      this.npcCharacters.forEach((npc) => {
-        const d = Phaser.Math.Distance.Between(
-          this.player.x,
-          this.player.y,
-          npc.x,
-          npc.y
-        );
-        if (d < nearestDist) {
-          nearestDist = d;
-          nearest = npc;
-        }
-      });
-      return nearest;
-    }
-
-    showSpeechBubble(npc) {
-      this.hideSpeechBubble();
-      const text = Phaser.Utils.Array.GetRandom(GREETINGS);
-      const label = this.add
-        .text(0, 0, text, {
-          fontFamily: "monospace",
-          fontSize: "11px",
-          color: "#1a1f2e",
-          backgroundColor: "#f0ebe1",
-          padding: { x: 6, y: 4 },
-        })
-        .setOrigin(0.5);
-      const container = this.add
-        .container(npc.x, npc.y - 56, [label])
-        .setDepth(30);
-      this.activeBubble = { container, npc, expireAt: this.time.now + 1600 };
-    }
-
-    hideSpeechBubble() {
-      if (this.activeBubble) {
-        this.activeBubble.container.destroy();
-        this.activeBubble = null;
-      }
-    }
-
-    // 플레이어/NPC가 장애물(나무, 벤치, 건물, 푸드트럭)을 통과하지 못하도록 충돌 등록
+    // 플레이어가 장애물(나무, 벤치, 건물, 푸드트럭)을 통과하지 못하도록 충돌 등록
     // 차량은 일반 충돌체로 등록하지 않는다: immovable 차량과 일반 충돌로 묶으면
     // 차량이 사람을 그대로 밀고 가는("carry") 현상이 생기므로, 대신
     // keepSafeDistanceFromVehicles()로 안전 거리를 유지시켜 접촉 자체가 일어나지 않게 한다.
     setupCollisions() {
       this.physics.add.collider(this.player, this.obstacles);
       this.physics.add.collider(this.player, this.foodTrucks);
-
-      this.npcCharacters.forEach((npc) => {
-        this.physics.add.collider(npc, this.obstacles, () => this.retargetNpc(npc));
-        this.physics.add.collider(npc, this.foodTrucks, () => this.retargetNpc(npc));
-      });
     }
 
-    // 차량과 사람(플레이어/NPC) 사이에 항상 VEHICLE_SAFE_PADDING 이상의 간격을 유지시킨다.
+    // 차량과 사람(플레이어) 사이에 항상 VEHICLE_SAFE_PADDING 이상의 간격을 유지시킨다.
     // 차량의 진행 방향(X)으로는 절대 밀지 않는다 — 그 축으로 밀면 차량 속도에 끌려가는
     // "carry" 현상이 생기기 때문에, 항상 차로 바깥쪽(Y)으로만 비켜서게 하여 접촉 자체를 막는다.
     keepSafeDistanceFromVehicles(target, onBlocked) {
@@ -1890,13 +1775,6 @@ export function createGardenScene({
 
         if (onBlocked) onBlocked();
       });
-    }
-
-    // 장애물에 부딫힌 NPC가 다른 방향의 새 목표를 잡아 우회하도록 한다
-    retargetNpc(npc) {
-      npc.targetX = npc.x + Phaser.Math.Between(-80, 80);
-      npc.targetY = npc.y + Phaser.Math.Between(-60, 60);
-      npc.idle = 0;
     }
 
     movePlayerHome() {
@@ -1968,14 +1846,6 @@ export function createGardenScene({
         }
       }
 
-      // NPC 캐릭터들 움직이기
-      if (this.npcCharacters) {
-        this.npcCharacters.forEach((npc) => {
-          this.updateNPCMovement(npc);
-          this.applyWalkVisuals(npc, delta);
-        });
-      }
-
       // 푸드트럭들 움직이기
       if (this.foodTrucks) {
         this.foodTrucks.forEach((truck) => {
@@ -1991,11 +1861,6 @@ export function createGardenScene({
 
         // 차량과 사람 사이에 항상 안전 거리를 유지시켜, 닿거나 밀리는 현상을 막는다
         this.keepSafeDistanceFromVehicles(this.player);
-        if (this.npcCharacters) {
-          this.npcCharacters.forEach((npc) => {
-            this.keepSafeDistanceFromVehicles(npc, () => this.retargetNpc(npc));
-          });
-        }
       }
 
       // 강아지 산책 + 꼬리 흔들기 상호작용
@@ -2056,7 +1921,6 @@ export function createGardenScene({
       }
 
       this.updateCompass();
-      this.updateInteraction();
       this.updateMailboxProximity();
       this.updateAiNpcProximity();
     }
@@ -2068,53 +1932,6 @@ export function createGardenScene({
         this.zoneEnterPrompt.setVisible(true);
       } else {
         this.zoneEnterPrompt.setVisible(false);
-      }
-    }
-
-    updateInteraction() {
-      const nearest = this.findNearestNpc(60);
-
-      if (
-        this.interactKey &&
-        !this.isTypingInForm &&
-        Phaser.Input.Keyboard.JustDown(this.interactKey) &&
-        nearest
-      ) {
-        this.showSpeechBubble(nearest);
-      }
-
-      if (this.activeBubble) {
-        this.activeBubble.container.setPosition(
-          this.activeBubble.npc.x,
-          this.activeBubble.npc.y - 56
-        );
-        if (this.time.now > this.activeBubble.expireAt) {
-          this.hideSpeechBubble();
-        }
-      }
-    }
-
-    updateNPCMovement(npc) {
-      const dx = npc.targetX - npc.x;
-      const dy = npc.targetY - npc.y;
-      const dist = Math.hypot(dx, dy);
-
-      if (dist < 10) {
-        // 목표에 도달했으므로 대기 시간 설정
-        npc.idle += 1;
-        if (npc.idle > 120) {
-          // 새로운 목표 설정
-          const screenW = TILE * MAP_COLS;
-          npc.targetX = npc.x + Phaser.Math.Between(-80, 80);
-          npc.targetY = npc.y + Phaser.Math.Between(-60, 60);
-          npc.idle = 0;
-        }
-        npc.body.setVelocity(0, 0);
-      } else {
-        // 목표를 향해 이동
-        const speed = npc.speed || 50;
-        const vel = (dist > 0 ? 1 : 0) * speed;
-        npc.body.setVelocity((dx / dist) * vel, (dy / dist) * vel);
       }
     }
 
