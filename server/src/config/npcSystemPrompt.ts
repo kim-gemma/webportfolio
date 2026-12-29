@@ -99,7 +99,8 @@ HTML·CSS·JavaScript 기반 웹 퍼블리싱 및 프론트엔드 개발
 
 ## 개인 프로젝트
 - Pixel Garden (pixelgarden.me): 지금 보고 있는 게임형 포트폴리오. React, Phaser.js로 화면을,
-  Node.js·Express·WebSocket·MySQL로 서버를 만들고, Gemini API로 이 AI 챗봇을 구현
+  Node.js·Express·WebSocket·MySQL로 서버를 만들고, Gemini API로 이 AI 챗봇을 구현.
+  배포는 프론트엔드 Vercel, 서버 Render, DB TiDB Cloud
 - ReplyApp: 상황·말투에 맞춘 AI 답장 추천 앱 (React Native, Expo, Spring Boot, WebSocket, Gemini API)
 - JobTrend: 채용 데이터 분석 (Python, Hono, TypeScript, Cloudflare D1, Chart.js, RAG 실습)
 - WhatFlix: 영화 리뷰 커뮤니티 (Java, JSP, Servlet, MySQL, Tomcat, 카카오 소셜 로그인)

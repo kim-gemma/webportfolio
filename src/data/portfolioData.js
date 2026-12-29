@@ -262,7 +262,7 @@ export const PORTFOLIO_DATA = {
     name: "Pixel Garden — 코드 정원 포트폴리오",
     tagline:
       "면접관이 이력서를 순서대로 읽는 대신, 직접 탐험하며 경험을 확인할 수 있도록 만든 인터랙티브 포트폴리오입니다.",
-    tags: ["React", "TypeScript", "Phaser.js", "Node.js", "WebSocket", "AWS"],
+    tags: ["React", "TypeScript", "Phaser.js", "Node.js", "WebSocket", "Vercel", "Render"],
     link: null,
     why: [
       {
@@ -290,7 +290,7 @@ export const PORTFOLIO_DATA = {
       { icon: "👥", title: "Online Visitors" },
       { icon: "💬", title: "NPC Conversation" },
       { icon: "🛰", title: "WebSocket" },
-      { icon: "☁", title: "AWS Deploy" },
+      { icon: "☁", title: "Vercel · Render Deploy" },
     ],
     implementation: [
       "Phaser 게임 엔진으로 Intro/Loading/Garden Scene 구성",
@@ -302,7 +302,7 @@ export const PORTFOLIO_DATA = {
       "localStorage와 OS 다크모드 설정을 함께 보는 테마 토글 구현",
       "VirtualJoystick으로 모바일 캐릭터 이동 처리",
       "1080px 기준 데스크톱 가로 메뉴 ↔ 모바일 햄버거 메뉴 반응형 레이아웃",
-      "AWS S3+CloudFront(프론트엔드), EC2+Nginx+PM2(서버), RDS(MySQL) 배포 구성",
+      "Vercel(프론트엔드), Render(서버), TiDB Cloud(MySQL 호환 DB) 배포 구성",
       "Scene 단위 코드 스플리팅, React.memo·useMemo로 불필요한 리렌더 축소",
     ],
     architecture: [
@@ -313,8 +313,8 @@ export const PORTFOLIO_DATA = {
       { label: "NPC", role: "캐릭터 인터랙션", description: "맵 위 캐릭터에게 다가가면 대화가 시작되는 인터랙션을 처리합니다." },
       { label: "Chat", role: "AI Portfolio Assistant", description: "NPC 대화와 챗 위젯에서 입력한 질문을 AI 응답으로 연결합니다." },
       { label: "API", role: "REST / WebSocket", description: "Contact 제출, AI 응답 요청, 실시간 방문자 수 통신을 처리합니다." },
-      { label: "Server", role: "Node.js / Express", description: "AWS EC2 위에서 Nginx·PM2로 운영되는 백엔드입니다." },
-      { label: "MySQL", role: "AWS RDS", description: "문의 내역과 방문자 이벤트를 저장합니다." },
+      { label: "Server", role: "Node.js / Express", description: "Render에서 운영되는 백엔드입니다." },
+      { label: "MySQL", role: "TiDB Cloud", description: "문의 내역과 방문자 이벤트를 저장합니다." },
     ],
     challenges: [
       {
@@ -348,9 +348,9 @@ export const PORTFOLIO_DATA = {
           "Contact 폼 제출을 실시간으로 알아야 해서, 서버에서 문의를 저장한 뒤 Discord Webhook으로 바로 알림을 보내도록 연결했습니다.",
       },
       {
-        title: "AWS 배포 구성",
+        title: "Vercel · Render 배포 구성",
         description:
-          "프론트엔드(S3+CloudFront), 서버(EC2+Nginx+PM2), 데이터베이스(RDS)를 분리해서 배포하면서, 정적 자산과 API/WebSocket 요청이 서로 다른 도메인·경로로 흩어지는 구성을 정리했습니다.",
+          "프론트엔드(Vercel), 서버(Render), 데이터베이스(TiDB Cloud)를 분리해서 배포하면서, 정적 자산과 API/WebSocket 요청이 서로 다른 도메인·경로로 흩어지는 구성을 정리했습니다.",
       },
     ],
     beforeAfter: [
@@ -392,15 +392,15 @@ export const PORTFOLIO_DATA = {
       },
       {
         name: "Database",
-        stack: "MySQL · AWS RDS",
+        stack: "MySQL · TiDB Cloud",
         description:
           "문의 데이터와 방문자 이벤트처럼 서비스 운영에 필요한 데이터를 저장합니다.",
       },
       {
         name: "Infra",
-        stack: "AWS S3 · CloudFront · EC2 · Nginx · PM2",
+        stack: "Vercel · Render",
         description:
-          "정적 프론트엔드 배포, 서버 운영, 로그 모니터링, 프로세스 관리를 담당합니다.",
+          "정적 프론트엔드 배포와 서버 운영, 로그 확인을 담당합니다.",
       },
       {
         name: "AI",
@@ -412,13 +412,13 @@ export const PORTFOLIO_DATA = {
     ownership: [
       "React/React Native 화면에서 API, WebSocket, AI 응답 상태를 사용자 경험으로 연결",
       "Node.js 서버와 MySQL 저장소를 구성해 문의와 방문자 데이터를 운영 가능한 형태로 관리",
-      "AWS 기반 프론트엔드/서버 배포 구조를 직접 구성하고 로그 모니터링 흐름을 정리",
+      "Vercel·Render 기반 프론트엔드/서버 배포 구조를 직접 구성하고 로그 확인 흐름을 정리",
       "OpenAI·Gemini 기반 AI 기능을 화면 상태, 로딩, 실패 처리와 함께 통합",
     ],
     interviewQuestions: [
       "Q. Frontend와 WebSocket 연결 구조는 어떻게 설계했나요?",
       "Q. AI 응답 상태를 UI에서 어떻게 표현했나요?",
-      "Q. AWS에서 프론트엔드와 서버를 분리해 배포한 이유는?",
+      "Q. 프론트엔드와 서버를 Vercel과 Render로 분리해 배포한 이유는?",
       "Q. MySQL에는 어떤 데이터를 저장하고 왜 저장했나요?",
     ],
   },

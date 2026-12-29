@@ -95,7 +95,7 @@ export default function AdminDashboard() {
     <main className="admin-page">
       <section className="admin-hero">
         <div>
-          <p className="admin-kicker">AWS Operations</p>
+          <p className="admin-kicker">Operations</p>
           <h1>Pixel Garden Admin</h1>
           <p>
             문의 내역, 실시간 방문자 수, 누적 방문자 수, 최근 접속 로그를 확인하는 운영 대시보드입니다.
