@@ -19,6 +19,8 @@ export interface TopBarProps {
   onZoneSelect: (zoneKey: string) => void;
   /** "Study Space" 메뉴를 클릭했을 때 호출된다 (/study로 이동) */
   onStudySelect: () => void;
+  /** "요약" 메뉴를 클릭했을 때 호출된다 (/summary를 게임 위에 띄운다) */
+  onSummarySelect: () => void;
 }
 
 /**
@@ -26,7 +28,7 @@ export interface TopBarProps {
  * 모바일에서는 햄버거 메뉴로 전환해 보여준다. `useGame()`의 `hintZone`/`activeZone`을
  * 구독해 현재 가까이 있거나 들어가 있는 zone의 메뉴 항목을 강조(active)한다.
  */
-export default function TopBar({ onHomeSelect, onZoneSelect, onStudySelect }: TopBarProps) {
+export default function TopBar({ onHomeSelect, onZoneSelect, onStudySelect, onSummarySelect }: TopBarProps) {
   const {
     hintZone,
     activeZone,
@@ -84,6 +86,12 @@ export default function TopBar({ onHomeSelect, onZoneSelect, onStudySelect }: To
     setMenuOpen(false);
   };
 
+  const handleSummaryClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    onSummarySelect();
+  };
+
   const renderZoneButtons = (extraClassName = "") => {
     const buttons: React.ReactNode[] = [];
 
@@ -136,7 +144,7 @@ export default function TopBar({ onHomeSelect, onZoneSelect, onStudySelect }: To
         {/* PC: 가로 메뉴. 768px 이하에서는 CSS로 숨기고 햄버거 메뉴를 대신 보여준다 */}
         <nav className="top-bar-nav top-bar-nav-desktop" aria-label="주요 메뉴">
           {renderZoneButtons()}
-          <a className="top-bar-link" href="/summary">⚡ 요약</a>
+          <a className="top-bar-link" href="/summary" onClick={handleSummaryClick}>⚡ 요약</a>
         </nav>
 
         {/* 데스크탑/모바일 모두 항상 노출 — 햄버거 메뉴 안에 숨기지 않는다 */}
@@ -160,7 +168,7 @@ export default function TopBar({ onHomeSelect, onZoneSelect, onStudySelect }: To
           <div id="mobile-menu-panel" className="mobile-menu-panel" role="menu">
             <nav className="mobile-menu-nav" aria-label="주요 메뉴">
               {renderZoneButtons("mobile-menu-link")}
-              <a className="top-bar-link mobile-menu-link" href="/summary">⚡ 30초 요약</a>
+              <a className="top-bar-link mobile-menu-link" href="/summary" onClick={handleSummaryClick}>⚡ 30초 요약</a>
             </nav>
           </div>
         )}

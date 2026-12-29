@@ -1853,9 +1853,9 @@ a:hover {
 }
 
 /* ------------------------------------------------------------
-   요약 화면(/summary)과 진입 링크
+   요약 화면(/summary)과 게임 로딩 표시
    ------------------------------------------------------------ */
-.summary-page { position: fixed; inset: 0; overflow-y: auto; background: var(--color-bg); color: var(--color-text); }
+.summary-page { position: fixed; inset: 0; z-index: 100; overflow-y: auto; background: var(--color-bg); color: var(--color-text); }
 .summary-inner { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; line-height: 1.7; }
 .summary-inner a { color: var(--color-accent); }
 .summary-back { font-size: 13px; }
@@ -1869,4 +1869,4 @@ a:hover {
 .summary-meta { margin: 2px 0 8px; font-size: 12.5px; color: var(--color-text-dim); }
 .summary-card ul { margin: 0 0 10px; padding-left: 18px; }
 a.top-bar-link { text-decoration: none; }
-.summary-entry { position: fixed; top: calc(12px + env(safe-area-inset-top)); right: 12px; z-index: 65; padding: 10px 14px; font-size: 13px; text-decoration: none; color: var(--color-text); background: var(--color-panel); border: 1px solid var(--color-accent); border-radius: var(--radius-md); }
+.boot-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--color-text-dim); font-family: var(--font-display); font-size: 12px; }

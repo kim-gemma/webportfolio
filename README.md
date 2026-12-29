@@ -85,7 +85,6 @@ src/
 ├── design-system/           # 디자인 토큰 (colors / spacing / typography / radius)
 │
 ├── game/
-│   ├── introScene.js
 │   └── gardenScene.js
 │
 ├── context/

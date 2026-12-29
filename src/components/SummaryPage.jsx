@@ -2,7 +2,7 @@ import { PORTFOLIO_DATA } from "../data/portfolioData";
 import { RESUME_LINK } from "../config/resume";
 
 /** /summary: 게임(Phaser) 없이 경력·금융 프로젝트·이력서를 한 화면에서 훑어보는 페이지 */
-export default function SummaryPage() {
+export default function SummaryPage({ onBack }) {
   const { profile, experience } = PORTFOLIO_DATA;
   const finance = experience.filter((exp) => exp.finance);
   const others = experience.filter((exp) => !exp.finance);
@@ -10,7 +10,16 @@ export default function SummaryPage() {
   return (
     <main className="summary-page">
       <div className="summary-inner">
-        <a className="summary-back" href="/?start=garden">🌿 게임형 포트폴리오 보기 →</a>
+        <a
+          className="summary-back"
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            onBack();
+          }}
+        >
+          ← 게임형 포트폴리오로 돌아가기
+        </a>
 
         <header>
           <h1 className="summary-name">{profile.name}</h1>

@@ -77,7 +77,7 @@ function GameContent({ studyRoute, onNavigate }) {
     }
   }, [currentScene]);
 
-  // GardenScene이 준비된 시점(PLAY로 두 번째 화면에 진입한 시점)부터 TopBar를 보여준다
+  // GardenScene이 준비된 시점부터 TopBar를 보여준다
   const gameStarted = Boolean(currentScene);
 
   const handleHomeSelect = useCallback(() => {
@@ -101,16 +101,13 @@ function GameContent({ studyRoute, onNavigate }) {
           onHomeSelect={handleHomeSelect}
           onZoneSelect={handleZoneSelect}
           onStudySelect={() => onNavigate("/study")}
+          onSummarySelect={() => onNavigate("/summary")}
         />
-      )}
-
-      {/* 인트로 단계에서도 게임 없이 볼 수 있게 노출한다 */}
-      {!gameStarted && !studyRoute && (
-        <a className="summary-entry" href="/summary">30초 요약 보기</a>
       )}
 
       <div className="game-stage" ref={gameContainerRef}>
         {/* 게임 캔버스가 렌더링되는 영역 */}
+        {!gameStarted && <div className="boot-loading" role="status">Loading...</div>}
         {/* ZoneHint는 게임 위에 오버레이됨 (모바일 전용 "입장하기" 버튼) */}
         <ZoneHint isMobile={isMobile} />
         <NpcAiHint isMobile={isMobile} />
@@ -127,6 +124,8 @@ function GameContent({ studyRoute, onNavigate }) {
         <ZoneModal zoneKey={activeZone} onClose={closeZone} />
       )}
 
+      {/* 게임은 그대로 두고 위에 덮어, 뒤로가기 때 다시 로딩하거나 깜빡이지 않게 한다 */}
+      {studyRoute === "summary" && <SummaryPage onBack={() => window.history.back()} />}
       {studyRoute === "study" && (
         <StudySpace onClose={() => onNavigate("/")} onNavigate={onNavigate} />
       )}
@@ -150,12 +149,13 @@ export default function App() {
   }, []);
 
   const navigate = useCallback((path) => {
-    window.history.pushState({}, "", path);
+    window.history.pushState({ inApp: true }, "", path);
     setPathname(path);
   }, []);
 
-  if (pathname === "/summary") {
-    return <SummaryPage />;
+  // /summary로 바로 들어온 방문자에게는 게임을 로드하지 않고 요약만 보여준다
+  if (pathname === "/summary" && !window.history.state?.inApp) {
+    return <SummaryPage onBack={() => navigate("/")} />;
   }
 
   if (pathname === "/admin") {
@@ -165,7 +165,10 @@ export default function App() {
   // Study Space는 게임 화면 위에 뜨는 오버레이라 게임 자체는 계속 마운트되어 있어야 한다
   // (X를 누르면 창만 닫히고 게임 인트로가 다시 재생되면 안 된다).
   const studyRoute =
-    pathname === "/study" ? "study" : pathname === "/study/speakquest" ? "speakquest" : null;
+    pathname === "/summary" ? "summary"
+      : pathname === "/study" ? "study"
+      : pathname === "/study/speakquest" ? "speakquest"
+      : null;
 
   return (
     <ChatProvider>

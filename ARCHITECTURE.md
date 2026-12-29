@@ -55,7 +55,6 @@ src/
 │       └── index.js                 # modals export
 ├── game/
 │   ├── gardenScene.js               # 게임 씬
-│   └── introScene.js                # 인트로 씬
 ├── data/
 │   └── portfolioData.js             # 포트폴리오 데이터
 ├── App.jsx                          # 메인 앱 컴포넌트
