@@ -17,8 +17,6 @@ export interface GameContextValue {
   gameInstance: GameInstance;
   currentScene: GardenSceneLike;
   isMobile: boolean;
-  mailboxNear: boolean;
-  mailboxModalOpen: boolean;
   aiNpcNear: boolean;
   mobileMenuOpen: boolean;
   openZone: (zoneKey: ZoneKey) => void;
@@ -26,10 +24,6 @@ export interface GameContextValue {
   onZoneEnter: (zoneKey: ZoneKey) => void;
   onZoneExit: () => void;
   onSceneReady: (scene: GardenSceneLike) => void;
-  onMailboxEnter: () => void;
-  onMailboxExit: () => void;
-  openMailboxModal: () => void;
-  closeMailboxModal: () => void;
   onAiNpcEnter: () => void;
   onAiNpcExit: () => void;
   setGameInstance: (instance: GameInstance) => void;
@@ -45,8 +39,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [gameInstance, setGameInstance] = useState<GameInstance>(null);
   const [currentScene, setCurrentScene] = useState<GardenSceneLike>(null);
   const [isMobile, setIsMobile] = useState(false);
-  const [mailboxNear, setMailboxNear] = useState(false);
-  const [mailboxModalOpen, setMailboxModalOpen] = useState(false);
   const [aiNpcNear, setAiNpcNear] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -70,22 +62,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setCurrentScene(scene);
   }, []);
 
-  const onMailboxEnter = useCallback(() => {
-    setMailboxNear(true);
-  }, []);
-
-  const onMailboxExit = useCallback(() => {
-    setMailboxNear(false);
-  }, []);
-
-  const openMailboxModal = useCallback(() => {
-    setMailboxModalOpen(true);
-  }, []);
-
-  const closeMailboxModal = useCallback(() => {
-    setMailboxModalOpen(false);
-  }, []);
-
   const onAiNpcEnter = useCallback(() => {
     setAiNpcNear(true);
   }, []);
@@ -94,7 +70,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setAiNpcNear(false);
   }, []);
 
-  // 매 프레임 갱신되는 hintZone/mailboxNear/aiNpcNear 때문에 value가 자주 바뀌므로,
+  // 매 프레임 갱신되는 hintZone/aiNpcNear 때문에 value가 자주 바뀌므로,
   // 실제로 바뀐 값에 대해서만 새 객체를 만들어 불필요한 전체 트리 리렌더를 줄인다.
   const value = useMemo<GameContextValue>(
     () => ({
@@ -103,8 +79,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
       gameInstance,
       currentScene,
       isMobile,
-      mailboxNear,
-      mailboxModalOpen,
       aiNpcNear,
       mobileMenuOpen,
       openZone,
@@ -112,10 +86,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
       onZoneEnter,
       onZoneExit,
       onSceneReady,
-      onMailboxEnter,
-      onMailboxExit,
-      openMailboxModal,
-      closeMailboxModal,
       onAiNpcEnter,
       onAiNpcExit,
       setGameInstance,
@@ -128,8 +98,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
       gameInstance,
       currentScene,
       isMobile,
-      mailboxNear,
-      mailboxModalOpen,
       aiNpcNear,
       mobileMenuOpen,
       openZone,
@@ -137,10 +105,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
       onZoneEnter,
       onZoneExit,
       onSceneReady,
-      onMailboxEnter,
-      onMailboxExit,
-      openMailboxModal,
-      closeMailboxModal,
       onAiNpcEnter,
       onAiNpcExit,
     ]

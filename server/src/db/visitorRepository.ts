@@ -58,19 +58,22 @@ function toIsoString(value: Date): string {
 const RECONNECT_GRACE_MS = 60_000;
 
 interface LastSeenRow extends RowDataPacket {
-  last_seen_at: Date;
+  seconds_ago: number;
 }
 
+// 경과 시간은 DB 안에서 계산한다. DB(UTC)의 TIMESTAMP를 Node로 가져와 Date.now()와
+// 비교하면, 서버 시간대가 다를 때(예: KST) 9시간이 어긋나 매번 새 방문으로 집계된다.
 async function isReconnectWithinGraceWindow(visitorId: string): Promise<boolean> {
   const [[row]] = await pool.query<LastSeenRow[]>(
-    `SELECT last_seen_at FROM visitor_sessions
+    `SELECT TIMESTAMPDIFF(SECOND, last_seen_at, CURRENT_TIMESTAMP) AS seconds_ago
+     FROM visitor_sessions
      WHERE visitor_id = ?
      ORDER BY last_seen_at DESC
      LIMIT 1`,
     [visitorId]
   );
   if (!row) return false;
-  return Date.now() - row.last_seen_at.getTime() <= RECONNECT_GRACE_MS;
+  return row.seconds_ago * 1000 <= RECONNECT_GRACE_MS;
 }
 
 export async function recordVisitorConnect(input: {

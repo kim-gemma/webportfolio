@@ -7,9 +7,6 @@ export function useKeyboardInput() {
     hintZone,
     activeZone,
     openZone,
-    mailboxNear,
-    mailboxModalOpen,
-    openMailboxModal,
     aiNpcNear,
   } = useGame();
   const { npcChatOpen, openNpcChat } = useNpcChat();
@@ -30,12 +27,10 @@ export function useKeyboardInput() {
         focused.blur();
       }
 
-      if (activeZone || mailboxModalOpen || npcChatOpen) return;
+      if (activeZone || npcChatOpen) return;
 
       if (hintZone) {
         openZone(hintZone);
-      } else if (mailboxNear) {
-        openMailboxModal();
       } else if (aiNpcNear) {
         openNpcChat();
       }
@@ -47,9 +42,6 @@ export function useKeyboardInput() {
     hintZone,
     activeZone,
     openZone,
-    mailboxNear,
-    mailboxModalOpen,
-    openMailboxModal,
     aiNpcNear,
     npcChatOpen,
     openNpcChat,

@@ -1,7 +1,7 @@
 import type { ChatTurn, NpcChatResponse } from "./types";
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ?? "https://webportfolio-cv10.onrender.com";
+  import.meta.env.VITE_API_BASE_URL ?? "https://webportfolio-oazt.onrender.com";
 
 export async function sendNpcChatMessage(
   message: string,

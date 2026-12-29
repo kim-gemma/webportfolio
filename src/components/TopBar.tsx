@@ -22,9 +22,8 @@ export interface TopBarProps {
 }
 
 /**
- * 화면 상단 고정 내비게이션 바. 데스크톱에서는 가로 메뉴(zone 버튼 + Docs)를, 768px 이하
- * 모바일에서는 햄버거 메뉴로 전환해 보여준다. Resume/Portfolio/Career 등 문서 다운로드는
- * Docs 버튼으로 열리는 DocsModal 안에서 관리한다. `useGame()`의 `hintZone`/`activeZone`을
+ * 화면 상단 고정 내비게이션 바. 데스크톱에서는 가로 메뉴(zone 버튼)를, 768px 이하
+ * 모바일에서는 햄버거 메뉴로 전환해 보여준다. `useGame()`의 `hintZone`/`activeZone`을
  * 구독해 현재 가까이 있거나 들어가 있는 zone의 메뉴 항목을 강조(active)한다.
  */
 export default function TopBar({ onHomeSelect, onZoneSelect, onStudySelect }: TopBarProps) {
@@ -137,6 +136,7 @@ export default function TopBar({ onHomeSelect, onZoneSelect, onStudySelect }: To
         {/* PC: 가로 메뉴. 768px 이하에서는 CSS로 숨기고 햄버거 메뉴를 대신 보여준다 */}
         <nav className="top-bar-nav top-bar-nav-desktop" aria-label="주요 메뉴">
           {renderZoneButtons()}
+          <a className="top-bar-link" href="/summary">⚡ 요약</a>
         </nav>
 
         {/* 데스크탑/모바일 모두 항상 노출 — 햄버거 메뉴 안에 숨기지 않는다 */}
@@ -157,22 +157,24 @@ export default function TopBar({ onHomeSelect, onZoneSelect, onStudySelect }: To
         </button>
 
         {menuOpen && (
-          <>
-            <button
-              type="button"
-              className="mobile-menu-backdrop"
-              aria-label="메뉴 닫기"
-              onClick={() => setMenuOpen(false)}
-            />
-            <div id="mobile-menu-panel" className="mobile-menu-panel" role="menu">
-              <nav className="mobile-menu-nav" aria-label="주요 메뉴">
-                {renderZoneButtons("mobile-menu-link")}
-              </nav>
-            </div>
-          </>
+          <div id="mobile-menu-panel" className="mobile-menu-panel" role="menu">
+            <nav className="mobile-menu-nav" aria-label="주요 메뉴">
+              {renderZoneButtons("mobile-menu-link")}
+              <a className="top-bar-link mobile-menu-link" href="/summary">⚡ 30초 요약</a>
+            </nav>
+          </div>
         )}
       </header>
 
+      {/* header의 backdrop-filter 안에 두면 fixed가 header 영역에만 적용되므로 밖에 둔다 */}
+      {menuOpen && (
+        <button
+          type="button"
+          className="mobile-menu-backdrop"
+          aria-label="메뉴 닫기"
+          onClick={() => setMenuOpen(false)}
+        />
+      )}
     </>
   );
 }

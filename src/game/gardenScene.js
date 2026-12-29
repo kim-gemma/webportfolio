@@ -95,11 +95,7 @@ const ROAD_LANE_TOP = ROAD_TOP + 16;
 const ROAD_LANE_BOTTOM = ROAD_BOTTOM - 16;
 const VEHICLE_SAFE_PADDING = 14;
 
-// 우체통(이력서/포트폴리오 다운로드) 오브젝트 위치: 중앙 화면의 빈 잔디 공간
-const MAILBOX_TILE = { x: 16, y: 10 };
-const MAILBOX_RADIUS = TILE * 1.3;
-
-// AI Portfolio Assistant NPC 위치: 우체통과 같은 중앙 화면, 충분히 떨어진 빈 공간
+// AI Portfolio Assistant NPC 위치: 중앙 화면의 빈 공간
 const AI_NPC_TILE = { x: 20, y: 10 };
 const AI_NPC_RADIUS = TILE * 1.3;
 
@@ -107,8 +103,6 @@ export function createGardenScene({
   onZoneEnter,
   onZoneExit,
   onReady,
-  onMailboxEnter,
-  onMailboxExit,
   onAiNpcEnter,
   onAiNpcExit,
 }) {
@@ -122,7 +116,6 @@ export function createGardenScene({
       this.joystickVector = { x: 0, y: 0 };
       this.currentMapIndex = 0;
       this.screenWidth = TILE * MAP_COLS;
-      this.isNearMailbox = false;
       this.isNearAiNpc = false;
     }
 
@@ -189,12 +182,10 @@ export function createGardenScene({
       this.createCherryBlossoms();
       this.createFountainSoundIcon();
       this.createProjectsSparkle();
-      this.createMailbox();
       this.createAiNpc();
       this.createPlayer();
       this.createCompass();
       this.createZoneEnterPrompt();
-      this.createMailboxEnterPrompt();
       this.createAiNpcEnterPrompt();
       this.createPlayerGuideBubble();
       this.setupCollisions();
@@ -812,102 +803,6 @@ export function createGardenScene({
       });
     }
 
-    // 이력서/포트폴리오 다운로드용 픽셀아트 우체통(📮). 중앙 화면의 빈 잔디 공간에
-    // 하나만 배치하며, 플레이어가 근처에서 Enter를 누르면 React 쪽 다운로드 모달이 열린다.
-    createMailbox() {
-      const centerScreenOffsetX = TILE * MAP_COLS;
-      const cx = centerScreenOffsetX + MAILBOX_TILE.x * TILE + TILE / 2;
-      const cy = MAILBOX_TILE.y * TILE + TILE / 2;
-      this.mailbox = { cx, cy };
-
-      const g = this.add.graphics();
-
-      // 바닥 그림자
-      g.fillStyle(0x000000, 0.25);
-      g.fillEllipse(cx, cy + 20, 34, 12);
-
-      // 받침대(기둥)
-      g.fillStyle(COLORS.signpost, 1);
-      g.fillRect(cx - 3, cy, 6, 22);
-
-      // 우체통 몸체
-      g.fillStyle(0xb5563a, 1);
-      g.fillRoundedRect(cx - 14, cy - 26, 28, 26, 8);
-      g.fillStyle(0x9a4730, 1);
-      g.fillRect(cx - 14, cy - 6, 28, 5);
-
-      // 투입구
-      g.fillStyle(0x1a1f2e, 1);
-      g.fillRoundedRect(cx - 8, cy - 19, 16, 5, 2);
-
-      // 깃발
-      g.fillStyle(0xf4d35e, 1);
-      g.fillTriangle(cx + 14, cy - 24, cx + 24, cy - 20, cx + 14, cy - 16);
-
-      // 이모지 라벨 (요구사항: 📮 픽셀아트 오브젝트)
-      // this.add.text(cx, cy - 46, "📮", { fontSize: "20px" }).setOrigin(0.5);
-
-      const nameLabel = this.add
-        .text(cx, cy + 32, "Mailbox", {
-          fontFamily: "monospace",
-          fontSize: "11px",
-          color: "#f0ebe1",
-          backgroundColor: "#1a1f2eaa",
-          padding: { x: 6, y: 3 },
-        })
-        .setOrigin(0.5);
-      this.mailbox.label = nameLabel;
-
-      // 살짝 떠 있는 듯한 펄스 글로우로 시선을 끈다
-      const glow = this.add.circle(cx, cy - 8, MAILBOX_RADIUS, 0x4a78a0, 0.08);
-      glow.setStrokeStyle(2, 0x4a78a0, 0.35);
-      this.tweens.add({
-        targets: glow,
-        alpha: { from: 0.06, to: 0.18 },
-        duration: 1500,
-        yoyo: true,
-        repeat: -1,
-      });
-      this.mailbox.glow = glow;
-      this.mailbox.bodyGraphics = g;
-
-      // 우체통 본체만 막아서 플레이어가 통과하지 못하게 한다
-      this.createObstacle(cx, cy - 4, 28, 30);
-
-      // 마우스 호버 시 살짝 들썩이며 글로우가 밝아지는 반응을 준다 (PC 전용 — 모바일은 터치라 무관)
-      this.addHoverBounce(this.mailbox, cx, cy - 4, 40, 56);
-    }
-
-    // 플레이어와 우체통 사이 거리를 매 프레임 확인해 안내 말풍선과
-    // React 쪽 근접 상태(onMailboxEnter/onMailboxExit)를 갱신한다
-    updateMailboxProximity() {
-      if (!this.mailbox) return;
-      const dist = Phaser.Math.Distance.Between(
-        this.player.x,
-        this.player.y,
-        this.mailbox.cx,
-        this.mailbox.cy
-      );
-      const near = dist < MAILBOX_RADIUS;
-
-      if (near) {
-        this.mailboxEnterPrompt.setPosition(this.mailbox.cx, this.mailbox.cy - 64);
-        this.mailboxEnterPrompt.setVisible(true);
-      } else {
-        this.mailboxEnterPrompt.setVisible(false);
-      }
-
-      if (near !== this.isNearMailbox) {
-        this.isNearMailbox = near;
-        if (near) {
-          this.pulseZoneGlow(this.mailbox);
-          if (onMailboxEnter) onMailboxEnter();
-        } else if (onMailboxExit) {
-          onMailboxExit();
-        }
-      }
-    }
-
     // AI Portfolio Assistant NPC: 작은 로봇 모양 픽셀아트. 근처에서 Enter를 누르면
     // React 쪽 AI 챗봇 모달(NpcChatModal)이 열린다.
     createAiNpc() {
@@ -1118,21 +1013,6 @@ export function createGardenScene({
         yoyo: true,
         repeat: -1,
       });
-
-      // 우체통 주변 은은한 조명
-      this.mailboxNeon = this.add
-        .container(this.mailbox.cx, this.mailbox.cy - 8)
-        .setDepth(9001)
-        .setAlpha(0);
-      const mailboxLight = this.add.circle(0, 0, MAILBOX_RADIUS + 4, 0xfff4cc, 0.15);
-      this.mailboxNeon.add(mailboxLight);
-      this.tweens.add({
-        targets: mailboxLight,
-        alpha: 0.32,
-        duration: 1400,
-        yoyo: true,
-        repeat: -1,
-      });
     }
 
     // data-theme 속성을 읽어 현재 테마를 판단한다 (속성이 없으면 다크 테마가 기본값)
@@ -1157,14 +1037,12 @@ export function createGardenScene({
         this.nightOverlay.setAlpha(overlayAlpha);
         this.starsLayer.setAlpha(layerAlpha);
         this.aiNpcNeon.setAlpha(layerAlpha);
-        this.mailboxNeon.setAlpha(layerAlpha);
       } else {
         const duration = 600;
         const ease = "Sine.easeInOut";
         this.tweens.add({ targets: this.nightOverlay, alpha: overlayAlpha, duration, ease });
         this.tweens.add({ targets: this.starsLayer, alpha: layerAlpha, duration, ease });
         this.tweens.add({ targets: this.aiNpcNeon, alpha: layerAlpha, duration, ease });
-        this.tweens.add({ targets: this.mailboxNeon, alpha: layerAlpha, duration, ease });
       }
 
       if (isDark) {
@@ -1659,28 +1537,6 @@ export function createGardenScene({
         .setVisible(false);
     }
 
-    // 우체통 위에 표시할 "Enter 키로 열기" 안내 말풍선 (Zone과 다른 색으로 구분)
-    createMailboxEnterPrompt() {
-      const isMobile =
-        this.scale.width <= 768 ||
-        window.matchMedia("(pointer: coarse)").matches;
-
-      const text = isMobile ? "✉️ 우편함에 도착했습니다" : "✉️ Enter 키로 우편함 열기";
-
-      const label = this.add.text(0, 0, text, {
-        fontFamily: "monospace",
-        fontSize: "11px",
-        color: "#f0ebe1",
-      });
-
-      this.mailboxEnterPrompt = this.createRoundedCallout(label, {
-        fillColor: 0x4a78a0,
-        borderColor: 0xf0ebe1,
-      })
-        .setDepth(35)
-        .setVisible(false);
-    }
-
     createAiNpcEnterPrompt() {
       const isMobile =
         this.scale.width <= 768 ||
@@ -1921,7 +1777,6 @@ export function createGardenScene({
       }
 
       this.updateCompass();
-      this.updateMailboxProximity();
       this.updateAiNpcProximity();
     }
 

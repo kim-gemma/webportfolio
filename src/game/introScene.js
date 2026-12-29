@@ -886,7 +886,7 @@ export class IntroScene extends Phaser.Scene {
       : 12 * scale;
 
     // 좁은 화면에서는 한 줄로 그리면 화면 밖으로 넘치므로, 실제 렌더 폭을 측정해 넘칠 때만 줄바꿈한다.
-    const titleOneLine = "Enterprise SaaS & AI Product Engineer";
+    const titleOneLine = "Frontend · Full-stack Developer";
     let titleText = titleOneLine;
     if (isMobile) {
       const measure = this.add.text(0, 0, titleOneLine, {
@@ -900,7 +900,7 @@ export class IntroScene extends Phaser.Scene {
       measure.destroy();
 
       if (needsWrap) {
-        titleText = "Enterprise SaaS\n& AI Product Engineer";
+        titleText = "Frontend · Full-stack\nDeveloper";
         const extraGap = Math.round(titleLineHeight * 0.62);
         this.layout.nameY += extraGap;
         this.layout.role1Y += extraGap;
@@ -921,11 +921,11 @@ export class IntroScene extends Phaser.Scene {
         stroke: 5,
         letterSpacing: 2,
       },
-      { text: "Frontend Engineer · 3+ Years Experience", y: nameY, fontSize: nameFontPx, color: "#ffffff", stroke: 3, letterSpacing: 0 },
-      { text: "React Native · Enterprise Collaboration · AI Productivity", y: role1Y, fontSize: roleFontPx, color: "#f2f6ff", stroke: 3, letterSpacing: 0 },
-      { text: "Real-time Communication · WebSocket", y: role2Y, fontSize: roleFontPx, color: "#9ee7e8", stroke: 3, letterSpacing: 0 },
+      { text: "React · React Native · Spring Boot", y: nameY, fontSize: nameFontPx, color: "#ffffff", stroke: 3, letterSpacing: 0 },
+      { text: "Securities · PG Settlement · Enterprise SaaS", y: role1Y, fontSize: roleFontPx, color: "#f2f6ff", stroke: 3, letterSpacing: 0 },
+      { text: "AI Service · Real-time Communication", y: role2Y, fontSize: roleFontPx, color: "#9ee7e8", stroke: 3, letterSpacing: 0 },
       {
-        text: "Duzon Bizon 3Y3M · ONE AI · Docs · Messenger · Video Conference",
+        text: "Shinhan ISA · Kiwoom PG · Duzon Bizon 3Y3M",
         y: role2Y + (isMobile ? 24 : 22 * scale),
         fontSize: roleFontPx,
         color: "#ffd86b",
@@ -1103,7 +1103,7 @@ export class IntroScene extends Phaser.Scene {
   }
 
   playIntroBubbleSequence(onDone) {
-    const lines = ["Enterprise SaaS", "ONE AI · Collaboration", "Quick Nav로 바로 보기"];
+    const lines = ["금융 · Enterprise SaaS", "ISA · PG 정산", "Quick Nav로 바로 보기"];
     const lineMs = this.isMobile ? 800 : 950;
     const bubble = this.introBubble;
     const player = this.introPlayer;

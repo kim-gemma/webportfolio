@@ -5,11 +5,11 @@
 export const PORTFOLIO_DATA = {
   profile: {
     name: "김현능",
-    role: "Enterprise Collaboration & AI Productivity Frontend Engineer",
+    role: "Frontend · Full-stack Developer",
     tagline:
-      "기업용 협업 플랫폼과 AI 생산성 서비스를 개발하는 프론트엔드 엔지니어입니다. 전자결재, 문서관리, 메신저, 화상회의, AI 회의록·OCR·STT 등 업무 흐름을 모바일에서도 끊김 없이 사용할 수 있도록 만듭니다.",
+      "React·React Native 기업용 서비스를 3년 넘게 개발했고, 현재는 증권·PG 결제·정산 등 금융 업무를 Spring Boot·Oracle까지 연결해 구현하고 있습니다.",
     location: "서울, 대한민국",
-    yearsExperience: "3년 8개월",
+    yearsExperience: "3년 10개월",
     email: "ayuhyun@naver.com",
     github: "https://github.com/kim-gemma",
     notion:
@@ -17,12 +17,12 @@ export const PORTFOLIO_DATA = {
   },
 
   about: {
-    headline: "기업용 협업 플랫폼과 AI 생산성 서비스를 개발하는 Frontend Engineer",
+    headline: "화면부터 API·SQL까지 연결하는 Frontend · Full-stack Developer",
     paragraphs: [
       "더존비즈온에서 3년 3개월간 기업용 협업 플랫폼의 모바일 서비스를 개발했습니다. 전자결재, 문서관리, 메신저, 화상회의, 조직도 기반 커뮤니케이션처럼 기업 사용자가 매일 사용하는 업무 기능을 모바일 환경에서도 안정적으로 처리할 수 있도록 구현했습니다.",
       "AI 회의록, OCR, STT, AI Chat UI 등 업무 생산성을 높이는 기능을 서비스 흐름 안에 통합했습니다. 단순히 AI API를 연결하는 데서 그치지 않고, 사용자가 회의 내용을 빠르게 정리하고 문서를 더 쉽게 탐색하며 음성 입력으로 업무를 이어갈 수 있는 경험을 만드는 데 집중했습니다.",
       "엔터프라이즈 SaaS 환경에서 권한 관리, 인증, 보안 요구사항, Android/iOS 플랫폼 차이, WebView-Native Bridge 같은 복잡한 제약을 다뤘습니다. Context API, Redux, Zustand 등 상태 관리 도구는 기술 자체보다 전자결재·문서·메신저·AI 응답처럼 서로 다른 업무 흐름을 안정적으로 연결하기 위한 수단으로 활용했습니다.",
-      "최근에는 Spring Boot, MySQL, Docker, AWS 기반의 백엔드/클라우드 구조를 학습하며 프론트엔드 너머의 서비스 아키텍처 이해를 넓히고 있습니다. 이 포트폴리오에도 AI Portfolio Assistant, 실시간 방문자 표시, Discord 알림, 디자인 시스템을 직접 구성해 운영까지 고려한 서비스 흐름을 실험하고 있습니다.",
+      "이후 신한투자증권 ISA 서비스와 키움 PG 결제·정산 시스템 프로젝트에서 금융 업무 정책을 화면 분기·검증 로직부터 API·SQL까지 연결해 구현하고 있습니다. 화면에서 멈추지 않고 서버와 데이터 흐름까지 책임지는 개발자를 목표로 합니다.",
     ],
   },
 
@@ -125,11 +125,26 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "backend-cloud",
-      name: "Backend & Cloud",
+      name: "Spring Boot · Oracle",
       category: "Backend",
       level: 3,
       description:
-        "Spring Boot, MySQL, Docker, AWS 환경을 학습하며 프론트엔드 개발자가 이해해야 할 서버 구조와 배포 과정을 경험했습니다.",
+        "PG 결제·정산 프로젝트에서 Spring Boot Controller·Service·DTO, MyBatis Mapper, Oracle SQL을 분석하고 개발하고 있습니다. 개인 프로젝트에서는 Node.js, MySQL, AWS 배포를 경험했습니다.",
+    },
+    {
+      id: "finance-domain",
+      name: "금융·결제 도메인",
+      category: "Domain",
+      level: 3,
+      description:
+        "증권 ISA 가입조건·투자성향에 따른 화면 분기와 PG 원천사 입금·차액정산 업무를 다뤘습니다.",
+    },
+    {
+      id: "vue",
+      name: "Vue.js 3",
+      category: "Frontend",
+      level: 3,
+      description: "신한투자증권 ISA 서비스 프로젝트에서 Vue.js 3와 TypeScript로 화면을 개발했습니다.",
     },
     {
       id: "storybook",
@@ -158,6 +173,35 @@ export const PORTFOLIO_DATA = {
   ],
 
   experience: [
+    {
+      id: "exp-kiwoom",
+      finance: true,
+      year: "2026.12 - 진행 중",
+      company: "키움 PG 결제·정산 시스템",
+      role: "Full-stack Developer (프리랜서)",
+      summary:
+        "PG 결제·정산 관리자 시스템의 기존 업무를 분석하고 신규 시스템으로 전환하는 프로젝트입니다.",
+      highlights: [
+        "원천사 차액정산 등 주요 화면의 프론트엔드·백엔드 개발",
+        "레거시 JSP·SQL에 흩어진 정산 로직을 추적해 React → Spring Boot → Oracle 구조로 재설계",
+        "Swagger로 API 명세를 검증하고 Mock 데이터 기반으로 FE·BE 병행 개발",
+      ],
+      stack: ["React", "TypeScript", "Java 21", "Spring Boot", "MyBatis", "Oracle"],
+    },
+    {
+      id: "exp-shinhan",
+      finance: true,
+      year: "2026.09 - 2026.10",
+      company: "신한투자증권 ISA 서비스",
+      role: "Frontend Developer (세한정보 소속)",
+      summary: "ISA 계좌 화면과 투자성향 등록·확인 프로세스를 운영·개발했습니다.",
+      highlights: [
+        "투자성향, 연령, 계좌 개설일 등 ISA 가입조건 검증 로직 분석·수정",
+        "투자성향 상태(정상·미제공·미등록·만료)별 화면 분기와 안내 팝업 구현",
+        "예외 응답에 대한 오류 처리와 화면 이동 개선",
+      ],
+      stack: ["Vue.js 3", "TypeScript", "REST API", "Java/Spring"],
+    },
     {
       id: "exp-fullstack-training",
       year: "2025.10 - 2026.04",
@@ -188,9 +232,9 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "exp-future-tech",
-      year: "2021.07 - 2021.11",
+      year: "2021.05 - 2021.08",
       company: "미래기술",
-      role: "Web Publisher (5개월)",
+      role: "Web Publisher · Frontend Developer",
       summary:
         "반응형 웹 페이지 개발과 크로스 브라우징 대응, 웹 표준·접근성을 고려한 시멘틱 마크업으로 실무 웹 개발 경험을 쌓았습니다.",
       highlights: [
@@ -253,11 +297,11 @@ export const PORTFOLIO_DATA = {
       "GameContext로 Phaser 인스턴스와 React 상태(활성 zone, 모바일 메뉴, 모달 열림 여부) 연결",
       "Zone 진입에 따라 ZoneModal에서 About/Skills/CV/Projects/Architecture/Contact 콘텐츠 전환",
       "NPC 대화 시스템과 AI Portfolio Assistant 채팅 UI 구현",
-      "Mailbox 오브젝트 기반 Contact 시스템 + Discord Webhook 실시간 알림 연동",
+      "Contact 폼 + Discord Webhook 실시간 알림 연동",
       "WebSocket으로 실시간 접속자 수 표시, 연결 상태(연결 중/Online/재연결 중) 처리",
       "localStorage와 OS 다크모드 설정을 함께 보는 테마 토글 구현",
       "VirtualJoystick으로 모바일 캐릭터 이동 처리",
-      "768px 기준 데스크톱 가로 메뉴 ↔ 모바일 햄버거 메뉴 반응형 레이아웃",
+      "1080px 기준 데스크톱 가로 메뉴 ↔ 모바일 햄버거 메뉴 반응형 레이아웃",
       "AWS S3+CloudFront(프론트엔드), EC2+Nginx+PM2(서버), RDS(MySQL) 배포 구성",
       "Scene 단위 코드 스플리팅, React.memo·useMemo로 불필요한 리렌더 축소",
     ],

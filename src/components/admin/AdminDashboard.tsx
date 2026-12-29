@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "https://webportfolio-cv10.onrender.com";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "https://webportfolio-oazt.onrender.com";
 
 interface ContactMessage {
   id: number;

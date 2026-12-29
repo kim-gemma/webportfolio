@@ -598,7 +598,7 @@ a:hover {
 }
 
 /* ------------------------------------------------------------
-   TopBar: PC 가로 메뉴 ↔ 모바일 햄버거 메뉴 전환 (기준 768px)
+   TopBar: PC 가로 메뉴 ↔ 모바일 햄버거 메뉴 전환 (기준 1080px)
    ------------------------------------------------------------ */
 .hamburger-btn {
   display: none;
@@ -676,7 +676,8 @@ a:hover {
   background: rgba(10, 12, 20, 0.55);
   border: none;
   padding: 0;
-  z-index: 9;
+  /* 모달(50)보다 위, TopBar(60)보다 아래 */
+  z-index: 59;
   animation: fadeIn 0.15s ease;
 }
 
@@ -709,93 +710,6 @@ a:hover {
   font-size: 14px;
   padding: 12px 14px;
   justify-content: flex-start;
-}
-
-.download-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--color-panel-raised);
-  border: 1px solid var(--color-border);
-  color: var(--color-text);
-  font-size: 12px;
-  padding: 8px 10px;
-  border-radius: 6px;
-  transition: transform 0.1s steps(2, jump-end), background 0.15s, border-color 0.15s;
-}
-.download-btn:hover {
-  background: var(--color-accent-soft);
-  border-color: var(--color-accent);
-  transform: translateY(-2px);
-}
-.download-btn.is-pressed {
-  transform: scale(0.92);
-  background: var(--color-accent);
-  color: var(--color-bg);
-}
-.download-btn-icon {
-  font-size: 14px;
-  line-height: 1;
-}
-.download-btn-pdf {
-  font-size: 11px;
-  opacity: 0.7;
-}
-
-.download-btn-large {
-  width: 100%;
-  justify-content: center;
-  padding: 14px 18px;
-  font-size: 13px;
-  border-radius: var(--radius-md);
-}
-.download-btn-large .download-btn-icon {
-  font-size: 18px;
-}
-
-/* ------------------------------------------------------------
-   Docs 모달: Resume / Portfolio / Career Description 등 문서 카드
-   ------------------------------------------------------------ */
-.docs-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-}
-
-@media (max-width: 600px) {
-  .docs-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.docs-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  background: var(--color-panel-raised);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 18px;
-}
-
-.docs-card-icon {
-  font-size: 28px;
-  line-height: 1;
-}
-
-.docs-card-title {
-  font-family: var(--font-display);
-  font-size: 13px;
-  line-height: 1.5;
-  margin: 0;
-}
-
-.docs-card-desc {
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--color-text-dim);
-  margin: 0 0 4px;
-  flex: 1;
 }
 
 .game-stage {
@@ -921,20 +835,6 @@ a:hover {
   color: var(--color-bg);
 }
 .zone-enter-hint:hover {
-  background: var(--color-panel-raised);
-}
-
-.mailbox-hint {
-  border-color: #4a78a0;
-  pointer-events: auto;
-  cursor: pointer;
-  font-family: inherit;
-  color: var(--color-text);
-}
-.mailbox-hint .zone-hint-key {
-  background: #4a78a0;
-}
-.mailbox-hint:hover {
   background: var(--color-panel-raised);
 }
 
@@ -1531,19 +1431,11 @@ a:hover {
   transform: translateY(-2px);
 }
 
-/* Mailbox modal */
-.mailbox-modal-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 8px;
-}
-
 /* ------------------------------------------------------------
-   TopBar 반응형 전환 (기준 768px). 다른 .top-bar-* 규칙들보다
+   TopBar 반응형 전환 (기준 1080px). 다른 .top-bar-* 규칙들보다
    뒤에 위치시켜 동일 우선순위에서도 항상 이 규칙이 이기게 한다.
    ------------------------------------------------------------ */
-@media (max-width: 768px) {
+@media (max-width: 1080px) {
   .top-bar-nav-desktop {
     display: none;
   }
@@ -1959,3 +1851,22 @@ a:hover {
     font-size: 9px;
   }
 }
+
+/* ------------------------------------------------------------
+   요약 화면(/summary)과 진입 링크
+   ------------------------------------------------------------ */
+.summary-page { position: fixed; inset: 0; overflow-y: auto; background: var(--color-bg); color: var(--color-text); }
+.summary-inner { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; line-height: 1.7; }
+.summary-inner a { color: var(--color-accent); }
+.summary-back { font-size: 13px; }
+.summary-name { margin: 20px 0 0; font-size: 28px; }
+.summary-role { margin: 4px 0 12px; color: var(--color-text-dim); }
+.summary-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+.summary-resume { display: inline-block; padding: 10px 14px; font-size: 14px; border: 1px solid var(--color-accent); border-radius: var(--radius-md); text-decoration: none; }
+.summary-heading { margin: 32px 0 12px; font-size: 18px; color: var(--color-teal); }
+.summary-card { margin-bottom: 12px; padding: 16px 18px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-panel); font-size: 14px; }
+.summary-card h3 { margin: 0; font-size: 16px; }
+.summary-meta { margin: 2px 0 8px; font-size: 12.5px; color: var(--color-text-dim); }
+.summary-card ul { margin: 0 0 10px; padding-left: 18px; }
+a.top-bar-link { text-decoration: none; }
+.summary-entry { position: fixed; top: calc(12px + env(safe-area-inset-top)); right: 12px; z-index: 65; padding: 10px 14px; font-size: 13px; text-decoration: none; color: var(--color-text); background: var(--color-panel); border: 1px solid var(--color-accent); border-radius: var(--radius-md); }

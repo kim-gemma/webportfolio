@@ -7,8 +7,7 @@ import ZoneHint from "./components/ZoneHint";
 import FooterHint from "./components/FooterHint";
 import VirtualJoystick from "./components/VirtualJoystick";
 import ZoneModal from "./components/ZoneModal";
-import MailboxModal from "./components/MailboxModal";
-import MailboxHint from "./components/MailboxHint";
+import SummaryPage from "./components/SummaryPage";
 import NpcAiHint from "./components/NpcAiHint";
 import FloatingActionArea from "./components/FloatingActionArea";
 import QuickNavigation from "./components/QuickNavigation";
@@ -29,8 +28,6 @@ function GameContent({ studyRoute, onNavigate }) {
     setIsMobile,
     currentScene,
     openZone,
-    mailboxModalOpen,
-    closeMailboxModal,
   } = useGame();
   const { npcChatOpen, closeNpcChat } = useNpcChat();
 
@@ -63,8 +60,6 @@ function GameContent({ studyRoute, onNavigate }) {
       if (e.code !== "Escape") return;
       if (npcChatOpen) {
         closeNpcChat();
-      } else if (mailboxModalOpen) {
-        closeMailboxModal();
       } else if (activeZone) {
         closeZone();
       } else if (studyRoute) {
@@ -74,7 +69,7 @@ function GameContent({ studyRoute, onNavigate }) {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeZone, closeZone, mailboxModalOpen, closeMailboxModal, npcChatOpen, closeNpcChat, studyRoute, onNavigate]);
+  }, [activeZone, closeZone, npcChatOpen, closeNpcChat, studyRoute, onNavigate]);
 
   const handleJoystick = useCallback((x, y) => {
     if (currentScene) {
@@ -87,19 +82,17 @@ function GameContent({ studyRoute, onNavigate }) {
 
   const handleHomeSelect = useCallback(() => {
     const alreadyHome =
-      !activeZone && !mailboxModalOpen && (currentScene?.isAtHome?.() ?? true);
+      !activeZone && (currentScene?.isAtHome?.() ?? true);
     if (alreadyHome) return;
 
     closeZone();
-    closeMailboxModal();
     currentScene?.movePlayerHome?.();
-  }, [activeZone, mailboxModalOpen, currentScene, closeZone, closeMailboxModal]);
+  }, [activeZone, currentScene, closeZone]);
 
   const handleZoneSelect = useCallback((zoneKey) => {
-    closeMailboxModal();
     currentScene?.movePlayerToZone?.(zoneKey);
     openZone(zoneKey);
-  }, [closeMailboxModal, currentScene, openZone]);
+  }, [currentScene, openZone]);
 
   return (
     <div className="app-shell">
@@ -111,11 +104,15 @@ function GameContent({ studyRoute, onNavigate }) {
         />
       )}
 
+      {/* 인트로 단계에서도 게임 없이 볼 수 있게 노출한다 */}
+      {!gameStarted && !studyRoute && (
+        <a className="summary-entry" href="/summary">30초 요약 보기</a>
+      )}
+
       <div className="game-stage" ref={gameContainerRef}>
         {/* 게임 캔버스가 렌더링되는 영역 */}
         {/* ZoneHint는 게임 위에 오버레이됨 (모바일 전용 "입장하기" 버튼) */}
         <ZoneHint isMobile={isMobile} />
-        <MailboxHint isMobile={isMobile} />
         <NpcAiHint isMobile={isMobile} />
         {gameStarted && <QuickNavigation onSelect={handleZoneSelect} />}
       </div>
@@ -130,12 +127,9 @@ function GameContent({ studyRoute, onNavigate }) {
         <ZoneModal zoneKey={activeZone} onClose={closeZone} />
       )}
 
-      {mailboxModalOpen && <MailboxModal onClose={closeMailboxModal} />}
-
       {studyRoute === "study" && (
         <StudySpace onClose={() => onNavigate("/")} onNavigate={onNavigate} />
       )}
-
       {studyRoute === "speakquest" && (
         <SpeakQuestPage onClose={() => onNavigate("/")} onBack={() => onNavigate("/study")} />
       )}
@@ -159,6 +153,10 @@ export default function App() {
     window.history.pushState({}, "", path);
     setPathname(path);
   }, []);
+
+  if (pathname === "/summary") {
+    return <SummaryPage />;
+  }
 
   if (pathname === "/admin") {
     return <AdminDashboard />;

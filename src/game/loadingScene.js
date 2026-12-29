@@ -74,7 +74,9 @@ export class LoadingScene extends Phaser.Scene {
     this.time.delayedCall(duration, () => {
       this.cameras.main.fadeOut(250, 10, 16, 32);
       this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
-        this.scene.start("IntroScene");
+        // /?start=garden 으로 들어오면 ENTER 인트로를 건너뛰고 바로 정원으로 간다
+        const skipIntro = new URLSearchParams(window.location.search).get("start") === "garden";
+        this.scene.start(skipIntro ? "GardenScene" : "IntroScene");
       });
     });
   }

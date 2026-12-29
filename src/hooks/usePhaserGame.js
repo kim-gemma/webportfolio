@@ -13,8 +13,6 @@ export function usePhaserGame(containerRef) {
     onZoneEnter,
     onZoneExit,
     onSceneReady,
-    onMailboxEnter,
-    onMailboxExit,
     onAiNpcEnter,
     onAiNpcExit,
   } = useGame();
@@ -25,8 +23,6 @@ export function usePhaserGame(containerRef) {
         onZoneEnter,
         onZoneExit,
         onReady: onSceneReady,
-        onMailboxEnter,
-        onMailboxExit,
         onAiNpcEnter,
         onAiNpcExit,
       }),
@@ -34,8 +30,6 @@ export function usePhaserGame(containerRef) {
       onZoneEnter,
       onZoneExit,
       onSceneReady,
-      onMailboxEnter,
-      onMailboxExit,
       onAiNpcEnter,
       onAiNpcExit,
     ]

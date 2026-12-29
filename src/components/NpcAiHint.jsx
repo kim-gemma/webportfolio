@@ -2,10 +2,10 @@ import { useGame } from "../context/GameContext";
 import { useNpcChat } from "../npcChat/context/NpcChatContext";
 
 export default function NpcAiHint({ isMobile }) {
-  const { aiNpcNear, activeZone, mailboxModalOpen } = useGame();
+  const { aiNpcNear, activeZone } = useGame();
   const { npcChatOpen, openNpcChat } = useNpcChat();
 
-  if (!aiNpcNear || activeZone || mailboxModalOpen || npcChatOpen) return null;
+  if (!aiNpcNear || activeZone || npcChatOpen) return null;
 
   return (
     <button
