@@ -100,7 +100,6 @@ function GameContent({ studyRoute, onNavigate }) {
         <TopBar
           onHomeSelect={handleHomeSelect}
           onZoneSelect={handleZoneSelect}
-          onStudySelect={() => onNavigate("/study")}
           onSummarySelect={() => onNavigate("/summary")}
         />
       )}

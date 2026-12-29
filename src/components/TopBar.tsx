@@ -17,8 +17,6 @@ export interface TopBarProps {
   onHomeSelect: () => void;
   /** 데스크톱 가로 메뉴 또는 모바일 메뉴에서 zone 버튼을 클릭했을 때 호출된다 */
   onZoneSelect: (zoneKey: string) => void;
-  /** "Study Space" 메뉴를 클릭했을 때 호출된다 (/study로 이동) */
-  onStudySelect: () => void;
   /** "요약" 메뉴를 클릭했을 때 호출된다 (/summary를 게임 위에 띄운다) */
   onSummarySelect: () => void;
 }
@@ -28,7 +26,7 @@ export interface TopBarProps {
  * 모바일에서는 햄버거 메뉴로 전환해 보여준다. `useGame()`의 `hintZone`/`activeZone`을
  * 구독해 현재 가까이 있거나 들어가 있는 zone의 메뉴 항목을 강조(active)한다.
  */
-export default function TopBar({ onHomeSelect, onZoneSelect, onStudySelect, onSummarySelect }: TopBarProps) {
+export default function TopBar({ onHomeSelect, onZoneSelect, onSummarySelect }: TopBarProps) {
   const {
     hintZone,
     activeZone,
@@ -36,7 +34,6 @@ export default function TopBar({ onHomeSelect, onZoneSelect, onStudySelect, onSu
     setMobileMenuOpen: setMenuOpen,
   } = useGame();
   const highlighted = activeZone || hintZone;
-  const isStudyActive = window.location.pathname.startsWith("/study");
   const headerRef = useRef<HTMLHeadElement>(null);
 
   // 실제 렌더링된 TopBar 높이를 CSS 변수로 노출해 Online Visitors Badge 등
@@ -81,11 +78,6 @@ export default function TopBar({ onHomeSelect, onZoneSelect, onStudySelect, onSu
     setMenuOpen(false);
   };
 
-  const handleStudyClick = () => {
-    onStudySelect();
-    setMenuOpen(false);
-  };
-
   const handleSummaryClick = (e: React.MouseEvent) => {
     e.preventDefault();
     setMenuOpen(false);
@@ -107,20 +99,6 @@ export default function TopBar({ onHomeSelect, onZoneSelect, onStudySelect, onSu
           {TOP_BAR_LABELS[zoneKey]}
         </button>
       );
-
-      // Projects와 Architecture 사이에 Study Space 메뉴를 끼워 넣는다
-      if (zoneKey === "projects") {
-        buttons.push(
-          <button
-            key="study-space"
-            className={`top-bar-link${extraClassName ? ` ${extraClassName}` : ""}${isStudyActive ? " active" : ""}`}
-            onClick={handleStudyClick}
-          >
-            <span className="top-bar-link-icon">📚</span>
-            Study Space
-          </button>
-        );
-      }
     });
 
     return buttons;
