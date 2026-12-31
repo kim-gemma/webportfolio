@@ -116,7 +116,7 @@ export default function TopBar({ onHomeSelect, onZoneSelect, onSummarySelect }: 
           aria-label="홈으로 이동"
           title="홈으로 이동"
         >
-          HOME
+          포트폴리오
         </span>
 
         {/* PC: 가로 메뉴. 768px 이하에서는 CSS로 숨기고 햄버거 메뉴를 대신 보여준다 */}
